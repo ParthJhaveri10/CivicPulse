@@ -4,214 +4,163 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-# ============================================================
-# 1. PAGE CONFIGURATION AND DESIGN SYSTEM
-# ============================================================
+# =========================================================
+# 1. PAGE SETTINGS
+# =========================================================
 
 st.set_page_config(
-    page_title="CivicPulse | Municipal Intelligence",
+    page_title="CivicPulse | City Service Intelligence",
     page_icon="🏙️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-NAVY = "#142D4E"
-NAVY_LIGHT = "#203F63"
+# Consistent colour palette
+NAVY = "#17324F"
 TEAL = "#138A8A"
-TEAL_LIGHT = "#E6F4F3"
-BLUE = "#3977A8"
-SKY = "#72A7C9"
+BLUE = "#4B83B5"
 GOLD = "#D69E36"
 RED = "#C65D5D"
 GREEN = "#36866B"
-BG = "#F5F8FC"
-WHITE = "#FFFFFF"
-TEXT = "#23354D"
+LIGHT_BG = "#F4F7FB"
+TEXT = "#26384D"
 MUTED = "#68788C"
-BORDER = "#E2E9F1"
 
-CHART_COLORS = [TEAL, BLUE, GOLD, RED, GREEN, SKY]
+# =========================================================
+# 2. CUSTOM DESIGN
+# =========================================================
 
 st.markdown("""
 <style>
-/* ---------- GLOBAL ---------- */
-
 .stApp {
-    background-color: #F5F8FC;
-    color: #23354D;
+    background-color: #F4F7FB;
+    color: #26384D;
 }
 
 .block-container {
-    max-width: 1500px;
-    padding-top: 2rem;
+    max-width: 1450px;
+    padding-top: 1.8rem;
     padding-bottom: 3rem;
 }
 
-/* ---------- SIDEBAR ---------- */
-
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: #142D4E;
-    border-right: 1px solid #203F63;
+    background-color: #17324F;
 }
 
 [data-testid="stSidebar"] * {
-    color: #F4F7FB !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    background: transparent;
-    padding: 0.55rem 0.65rem;
-    border-radius: 8px;
-    margin-bottom: 3px;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #203F63;
+    color: #FFFFFF !important;
 }
 
 [data-testid="stSidebar"] hr {
-    border-color: #35516F;
+    border-color: #405873;
 }
 
-.sidebar-brand {
-    padding: 1rem 0 1.3rem 0;
-}
-
-.sidebar-brand h2 {
-    color: #FFFFFF;
-    font-size: 1.65rem;
-    font-weight: 800;
-    margin: 0;
-}
-
-.sidebar-brand p {
-    color: #B9CADB;
-    font-size: 0.82rem;
-    margin-top: 0.3rem;
-}
-
-/* ---------- HEADER ---------- */
-
+/* Main banner */
 .hero {
-    background: linear-gradient(115deg, #142D4E 0%, #167F86 100%);
+    background: linear-gradient(115deg, #17324F, #138A8A);
     border-radius: 17px;
-    padding: 2rem 2.2rem;
-    margin-bottom: 1.7rem;
-    box-shadow: 0 7px 22px rgba(20,45,78,0.12);
+    padding: 30px 34px;
+    margin-bottom: 26px;
 }
 
 .hero h1 {
-    color: #FFFFFF !important;
+    color: white;
     font-size: 2.5rem;
     font-weight: 800;
     margin: 0;
 }
 
 .hero p {
-    color: #E4F2F4 !important;
+    color: #E4F2F4;
     font-size: 1rem;
-    margin: 0.55rem 0 0 0;
+    margin: 8px 0 0 0;
 }
 
-/* ---------- SECTION HEADINGS ---------- */
-
-.section-heading {
-    color: #142D4E;
-    font-size: 1.42rem;
-    font-weight: 750;
-    margin-top: 1.5rem;
-    margin-bottom: 0.3rem;
-}
-
-.section-description {
-    color: #68788C;
-    font-size: 0.93rem;
-    margin-bottom: 1rem;
-}
-
-.page-kicker {
+/* Page headings */
+.kicker {
     color: #138A8A;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    margin-bottom: 0.35rem;
 }
 
 .page-title {
-    color: #142D4E;
+    color: #17324F;
     font-size: 2rem;
     font-weight: 800;
-    margin: 0 0 0.4rem 0;
+    margin: 4px 0;
 }
 
 .page-description {
     color: #68788C;
-    font-size: 0.97rem;
-    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
 }
 
-/* ---------- KPI CARDS ---------- */
-
+/* KPI cards */
 div[data-testid="stMetric"] {
-    background: #FFFFFF;
+    background: white;
     border: 1px solid #E2E9F1;
     border-left: 4px solid #138A8A;
     border-radius: 12px;
-    padding: 1rem 1.1rem;
-    box-shadow: 0 3px 10px rgba(20,45,78,0.04);
-    min-height: 115px;
+    padding: 15px 17px;
+    min-height: 112px;
+    box-shadow: 0 3px 10px rgba(23,50,79,0.04);
 }
 
 div[data-testid="stMetric"] label {
     color: #68788C !important;
     font-size: 0.82rem !important;
-    font-weight: 650 !important;
 }
 
 div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-    color: #142D4E !important;
+    color: #17324F !important;
     font-size: 1.65rem !important;
     font-weight: 800 !important;
 }
 
-/* ---------- CONTENT CONTAINERS ---------- */
+/* Section headings */
+.section-title {
+    color: #17324F;
+    font-size: 1.35rem;
+    font-weight: 750;
+    margin-top: 25px;
+    margin-bottom: 5px;
+}
 
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background: #FFFFFF;
+.section-subtitle {
+    color: #68788C;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
+/* Explanatory cards */
+.explain {
+    background: white;
     border: 1px solid #E2E9F1;
     border-radius: 12px;
+    padding: 17px 19px;
+    margin: 8px 0;
 }
 
-div[data-testid="stAlert"] {
-    border-radius: 10px;
+.explain h4 {
+    color: #17324F;
+    margin: 0 0 7px 0;
 }
 
-.stDataFrame {
-    border: 1px solid #E2E9F1;
-    border-radius: 10px;
-    overflow: hidden;
+.explain p {
+    color: #52647A;
+    margin: 0;
+    line-height: 1.55;
 }
 
-/* ---------- BUTTONS AND INPUTS ---------- */
-
-.stButton button,
-.stDownloadButton button {
-    border-radius: 8px;
-    font-weight: 650;
-}
-
-.stButton button[kind="primary"] {
-    background: #138A8A;
-    border-color: #138A8A;
-}
-
-/* ---------- FOOTER ---------- */
-
+/* Footer */
 .footer {
     border-top: 1px solid #E2E9F1;
-    margin-top: 3rem;
-    padding-top: 1rem;
+    margin-top: 40px;
+    padding-top: 15px;
     color: #8290A1;
     font-size: 0.78rem;
 }
@@ -219,69 +168,70 @@ div[data-testid="stAlert"] {
 """, unsafe_allow_html=True)
 
 
-# ============================================================
-# 2. REUSABLE FUNCTIONS
-# ============================================================
+# =========================================================
+# 3. REUSABLE FUNCTIONS
+# =========================================================
 
-def page_header(kicker, title, description):
-    st.markdown(f"""
-    <div class="page-kicker">{kicker}</div>
-    <div class="page-title">{title}</div>
-    <div class="page-description">{description}</div>
-    """, unsafe_allow_html=True)
-
-
-def section(title, description=None):
+def header(kicker, title, description):
     st.markdown(
-        f'<div class="section-heading">{title}</div>',
+        f"""
+        <div class="kicker">{kicker}</div>
+        <div class="page-title">{title}</div>
+        <div class="page-description">{description}</div>
+        """,
         unsafe_allow_html=True
     )
-    if description:
+
+
+def section(title, subtitle=None):
+    st.markdown(
+        f'<div class="section-title">{title}</div>',
+        unsafe_allow_html=True
+    )
+    if subtitle:
         st.markdown(
-            f'<div class="section-description">{description}</div>',
+            f'<div class="section-subtitle">{subtitle}</div>',
             unsafe_allow_html=True
         )
 
 
-def metric_row(items):
-    cols = st.columns(len(items))
-    for col, (label, value, help_text) in zip(cols, items):
-        col.metric(label, value, help=help_text)
-
-
-def show_table(df, percent_cols=None):
-    display = df.copy()
-
-    if percent_cols:
-        for col in percent_cols:
-            if col in display.columns:
-                display[col] = display[col].map(
-                    lambda x: f"{x:.1%}" if pd.notna(x) else "—"
-                )
-
-    st.dataframe(
-        display,
-        use_container_width=True,
-        hide_index=True
+def explanation(title, body):
+    st.markdown(
+        f"""
+        <div class="explain">
+            <h4>{title}</h4>
+            <p>{body}</p>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
 
-def chart_layout(fig, height=400):
+def metric_cards(items):
+    cols = st.columns(len(items))
+    for col, item in zip(cols, items):
+        label, value, help_text = item
+        col.metric(label, value, help=help_text)
+
+
+def format_percent_table(df, columns):
+    result = df.copy()
+    for col in columns:
+        if col in result.columns:
+            result[col] = result[col].map(
+                lambda x: f"{x:.1%}" if pd.notna(x) else "—"
+            )
+    st.dataframe(result, use_container_width=True, hide_index=True)
+
+
+def style_chart(fig, height=400):
     fig.update_layout(
         template="plotly_white",
         height=height,
         paper_bgcolor="white",
         plot_bgcolor="white",
-        font=dict(
-            family="Arial",
-            color=TEXT,
-            size=12
-        ),
-        title=dict(
-            font=dict(size=17, color=NAVY),
-            x=0.02
-        ),
-        margin=dict(l=15, r=15, t=65, b=20),
+        font=dict(family="Arial", color=TEXT, size=12),
+        margin=dict(l=15, r=15, t=55, b=20),
         legend=dict(
             orientation="h",
             yanchor="bottom",
@@ -290,185 +240,152 @@ def chart_layout(fig, height=400):
             x=1
         )
     )
-    fig.update_xaxes(
-        showgrid=False,
-        linecolor=BORDER
-    )
-    fig.update_yaxes(
-        gridcolor="#EDF1F6",
-        zeroline=False
-    )
+    fig.update_xaxes(showgrid=False)
+    fig.update_yaxes(gridcolor="#EAF0F5")
     return fig
 
 
-def show_chart(fig, height=400):
-    fig = chart_layout(fig, height)
-    st.plotly_chart(fig, use_container_width=True)
+def chart(fig, height=400):
+    st.plotly_chart(
+        style_chart(fig, height),
+        use_container_width=True
+    )
 
 
-def info_box(title, body):
-    with st.container(border=True):
-        st.markdown(f"**{title}**")
-        st.write(body)
+# =========================================================
+# 4. PROJECT RESULTS
+# All figures below are from the executed project notebook.
+# =========================================================
 
-
-# ============================================================
-# 3. PROJECT DATA
-# All figures are from the executed Group 10 notebook.
-# ============================================================
-
-period = pd.DataFrame([
+evaluation = pd.DataFrame([
     ["2024 Validation", .223, .516, .780, .142, .021, .586, .263, .363, .794],
     ["2025 Evaluation", .236, .526, .770, .148, .014, .615, .261, .366, .787],
-    ["2026 H1 Out-of-time", .319, .586, .746, .181, .013, .675, .212, .323, .717]
+    ["2026 H1", .319, .586, .746, .181, .013, .675, .212, .323, .717]
 ], columns=[
     "Period", "High-delay rate", "PR-AUC", "ROC-AUC",
-    "Brier", "ECE", "Weekly top-10% precision",
-    "Weekly top-10% recall", "F1", "Accuracy"
+    "Brier", "ECE", "Top-10% precision",
+    "Top-10% recall", "F1", "Accuracy"
 ])
 
 capacity = pd.DataFrame([
-    ["5%", .706, .150, .247, .050, 2.993],
-    ["10%", .615, .261, .366, .100, 2.607],
-    ["15%", .555, .353, .432, .150, 2.353],
-    ["20%", .513, .435, .471, .200, 2.174],
-    ["30%", .452, .575, .506, .300, 1.915],
-    ["40%", .406, .689, .511, .400, 1.723],
-    ["53%", .359, .807, .497, .530, 1.522]
+    ["5%", .706, .150, .247, 2.993],
+    ["10%", .615, .261, .366, 2.607],
+    ["15%", .555, .353, .432, 2.353],
+    ["20%", .513, .435, .471, 2.174],
+    ["30%", .452, .575, .506, 1.915],
+    ["40%", .406, .689, .511, 1.723],
+    ["53%", .359, .807, .497, 1.522]
 ], columns=[
-    "Weekly review capacity", "Precision", "Recall",
-    "F1", "Flagged share", "Lift vs random"
+    "Review capacity", "Precision", "Recall", "F1", "Lift vs random"
 ])
 
-category = pd.DataFrame([
-    ["Street Light Condition", 32858, .758, .734, .613, 24.840],
-    ["Sewer", 25519, .714, .653, .649, 2.287],
-    ["Water System", 76713, .620, .691, .320, 3.684],
-    ["Street Condition", 70192, .606, .645, .404, 1.921],
-    ["UNSANITARY CONDITION", 117759, .487, .573, .247, 18.177],
-    ["HEAT/HOT WATER", 315947, .477, .554, .204, .760],
-    ["Traffic Signal Condition", 47728, .424, .573, .074, 1.989],
-    ["Missed Collection", 42977, .417, .532, .278, 2.644],
-    ["PLUMBING", 69556, .389, .484, .067, 18.599],
-    ["WATER LEAK", 38400, .376, .536, .045, 21.379],
-    ["Dirty Condition", 61040, .324, .562, .086, .991]
+categories = pd.DataFrame([
+    ["Street Light Condition", 32858, .758, .734, .613],
+    ["Sewer", 25519, .714, .653, .649],
+    ["Water System", 76713, .620, .691, .320],
+    ["Street Condition", 70192, .606, .645, .404],
+    ["UNSANITARY CONDITION", 117759, .487, .573, .247],
+    ["HEAT/HOT WATER", 315947, .477, .554, .204],
+    ["Traffic Signal Condition", 47728, .424, .573, .074],
+    ["Missed Collection", 42977, .417, .532, .278],
+    ["PLUMBING", 69556, .389, .484, .067],
+    ["WATER LEAK", 38400, .376, .536, .045],
+    ["Dirty Condition", 61040, .324, .562, .086]
 ], columns=[
-    "Complaint category", "Requests", "PR-AUC",
-    "Precision", "Recall", "MAE (days)"
+    "Category", "Requests", "PR-AUC", "Precision", "Recall"
 ])
 
-borough = pd.DataFrame([
-    ["BRONX", 245971, .203, .085, .541, .227],
-    ["BROOKLYN", 255587, .229, .085, .644, .239],
-    ["MANHATTAN", 185101, .264, .107, .594, .241],
-    ["QUEENS", 172967, .266, .133, .660, .330],
-    ["STATEN ISLAND", 39063, .222, .113, .682, .349]
+boroughs = pd.DataFrame([
+    ["Bronx", 245971, .203, .085, .541, .227],
+    ["Brooklyn", 255587, .229, .085, .644, .239],
+    ["Manhattan", 185101, .264, .107, .594, .241],
+    ["Queens", 172967, .266, .133, .660, .330],
+    ["Staten Island", 39063, .222, .113, .682, .349]
 ], columns=[
     "Borough", "Requests", "High-delay rate",
     "Flag rate", "Precision", "Recall"
 ])
-
-simulation = pd.DataFrame([
-    ["Random", 21246, 260618, 1.000, 0],
-    ["Slow-category rule", 31400, 661084, 2.537, 8],
-    ["ML risk ranking", 56362, 561359, 2.154, 0],
-    ["Hybrid (Risk × Excess)", 48433, 880305, 3.378, 2],
-    ["Hybrid + 20% category floor", 50509, 819367, 3.144, 0],
-    ["Oracle (upper bound)", 89869, 2557772, 9.814, 0]
-], columns=[
-    "Policy", "High-delay cases caught",
-    "Simulated excess-days removed",
-    "Simulated gain vs random",
-    "Categories unreviewed"
-])
-
-psi = pd.DataFrame([
-    ["borough_open_backlog", .472],
-    ["descriptor_recent_delay_rate_30d", .396],
-    ["borough_recent_delay_rate_30d", .169],
-    ["category_borough_arrivals_14d", .162],
-    ["category_borough_arrivals_30d", .148],
-    ["category_borough_arrivals_7d", .138]
-], columns=["Feature", "PSI"])
 
 regression = pd.DataFrame([
     ["Median baseline", 8.115, 27.603, -.065, -.031],
     ["LightGBM (L1)", 6.741, 25.014, .126, .556]
 ], columns=[
     "Model", "MAE (days)", "RMSE (days)",
-    "R² days", "R² log days"
+    "R² (days)", "R² (log days)"
 ])
 
-frozen = pd.DataFrame([
-    ["50% target precision", 208112, .232, .503, .494],
-    ["60% target precision", 98141, .109, .614, .284],
-    ["80% target precision", 15825, .018, .819, .061]
+simulation = pd.DataFrame([
+    ["Random selection", 21246, 260618, 1.000, 0],
+    ["Slow-category rule", 31400, 661084, 2.537, 8],
+    ["ML risk ranking", 56362, 561359, 2.154, 0],
+    ["Hybrid policy", 48433, 880305, 3.378, 2],
+    ["Hybrid + category floor", 50509, 819367, 3.144, 0],
+    ["Oracle upper bound", 89869, 2557772, 9.814, 0]
 ], columns=[
-    "2024 validation target", "2025 cases flagged",
-    "2025 review share", "2025 precision", "2025 recall"
+    "Policy", "High-delay cases caught",
+    "Simulated excess-days removed",
+    "Gain vs random", "Categories unreviewed"
 ])
 
-cohorts = pd.DataFrame([
-    ["2023", 771039, .247, "Model fitting and time-ordered folds"],
-    ["2024", 823237, .223, "Validation and model/policy selection"],
-    ["2025", 898689, .236, "Chronological evaluation; inspected during development"],
-    ["2026 H1", 568601, .319, "Later out-of-time evaluation"]
-], columns=["Period", "Requests", "High-delay rate", "Use"])
+drift = pd.DataFrame([
+    ["Borough open backlog", .472],
+    ["Recent descriptor delay rate", .396],
+    ["Borough recent delay rate", .169],
+    ["Arrivals in 14 days", .162],
+    ["Arrivals in 30 days", .148],
+    ["Arrivals in 7 days", .138]
+], columns=["Feature", "PSI"])
 
 
-# ============================================================
-# 4. SIDEBAR NAVIGATION
-# ============================================================
+# =========================================================
+# 5. SIDEBAR
+# =========================================================
 
 with st.sidebar:
+
     st.markdown("""
-    <div class="sidebar-brand">
-        <h2>🏙️ CivicPulse</h2>
-        <p>Municipal Service Intelligence</p>
-    </div>
+    <h2 style="margin-bottom:0;">🏙️ CivicPulse</h2>
+    <p style="color:#B9CADB;font-size:0.83rem;">
+    Municipal Service Intelligence
+    </p>
     """, unsafe_allow_html=True)
 
     st.divider()
 
-    st.caption("PROJECT NAVIGATION")
+    st.caption("EXPLORE THE PROJECT")
 
     pages = [
-        "Overview",
-        "Classification",
-        "Review Capacity",
-        "Regression",
-        "Category Analysis",
-        "Borough Analysis",
-        "Operational Simulation",
-        "Data Drift & Monitoring",
-        "Explore Data",
-        "Methodology & Limitations"
+        "City Overview",
+        "Can the Model Identify Delays?",
+        "Where Are the Problems?",
+        "What Should Supervisors Do?",
+        "Technical Details"
     ]
 
-    page = st.radio(
-        "Select a section",
+    selected_page = st.radio(
+        "Navigation",
         pages,
         label_visibility="collapsed"
     )
 
     st.divider()
 
-    st.markdown("**PROJECT DETAILS**")
+    st.markdown("**PROJECT INFORMATION**")
     st.caption("Machine Learning Algorithm-I")
-    st.caption("MBA (Business Analytics)")
+    st.caption("MBA Business Analytics")
     st.caption("Group 10 · NMIMS Mumbai")
 
     st.divider()
 
     st.caption(
-        "Results dashboard based on the executed project notebook. "
-        "Not connected to NYC 311 live systems."
+        "Research prototype using historical NYC 311 data. "
+        "Not connected to live municipal systems."
     )
 
 
-# ============================================================
-# 5. MAIN HEADER
-# ============================================================
+# =========================================================
+# 6. COMMON BANNER
+# =========================================================
 
 st.markdown("""
 <div class="hero">
@@ -483,358 +400,255 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ============================================================
-# 6. OVERVIEW
-# ============================================================
+# =========================================================
+# PAGE 1: CITY OVERVIEW
+# =========================================================
 
-if page == "Overview":
+if selected_page == "City Overview":
 
-    page_header(
-        "PROJECT DASHBOARD",
-        "Municipal Service Intelligence",
-        "A predictive decision-support framework for identifying "
-        "potentially prolonged NYC 311 service requests."
+    header(
+        "01 · THE BIG PICTURE",
+        "Understanding the City's Service Challenges",
+        "CivicPulse analyses historical service requests to identify "
+        "complaints that may take longer than expected to resolve."
     )
 
-    section(
-        "Project at a glance",
-        "The key scale, performance and evaluation indicators."
-    )
-
-    metric_row([
-        ("Requests · 2023–2025", "2.49M", "2,492,965 records"),
-        ("2025 high-delay rate", "23.6%", "Category-specific benchmark"),
-        ("2025 PR-AUC", "0.526", "Classification ranking performance"),
-        ("2025 regression MAE", "6.74 days", "Average absolute prediction error")
+    metric_cards([
+        ("Requests analysed", "2.49 million",
+         "2023–2025 records"),
+        ("High-delay rate in 2025", "23.6%",
+         "Category-specific project benchmark"),
+        ("Model precision at 10% capacity", "61.5%",
+         "Share of selected cases that were high-delay"),
+        ("Model recall at 10% capacity", "26.1%",
+         "Share of all high-delay cases captured")
     ])
 
-    st.write("")
+    section("What problem are we solving?")
 
-    metric_row([
-        ("Retained features", "67", "Features used in the final pipeline"),
-        ("Building-history lift", "+0.0144", "PR-AUC improvement in ablation"),
-        ("2026 H1 PR-AUC", "0.586", "Later out-of-time evaluation"),
-        ("2026 H1 MAE", "6.19 days", "Regression evaluation")
-    ])
-
-    section("What does CivicPulse do?")
-
-    c1, c2 = st.columns(2)
-
-    with c1:
-        with st.container(border=True):
-            st.markdown("### 01 · Predict")
-            st.write(
-                "Estimates whether a service request is likely to "
-                "exceed its category-specific historical delay benchmark."
-            )
-
-    with c2:
-        with st.container(border=True):
-            st.markdown("### 02 · Prioritise")
-            st.write(
-                "Ranks requests so supervisors can focus limited "
-                "review capacity on higher-risk cases."
-            )
-
-    c3, c4 = st.columns(2)
-
-    with c3:
-        with st.container(border=True):
-            st.markdown("### 03 · Estimate")
-            st.write(
-                "Predicts the expected resolution duration using "
-                "a regression model."
-            )
-
-    with c4:
-        with st.container(border=True):
-            st.markdown("### 04 · Monitor")
-            st.write(
-                "Examines differences across categories and boroughs "
-                "and tracks changes in input distributions."
-            )
-
-    section("Evaluation performance")
-
-    show_table(
-        period,
-        ["High-delay rate", "PR-AUC", "ROC-AUC", "Brier",
-         "ECE", "Weekly top-10% precision",
-         "Weekly top-10% recall", "F1", "Accuracy"]
+    explanation(
+        "The challenge",
+        "Municipal authorities receive a large number of service requests. "
+        "Supervisors cannot manually investigate every complaint. "
+        "They need a way to decide which requests deserve attention first."
     )
 
-    st.info(
-        "**Key interpretation:** At 10% weekly review capacity, "
-        "the model captures 26.1% of high-delay cases, with "
-        "61.5% precision among selected cases."
+    explanation(
+        "Our solution",
+        "CivicPulse analyses historical patterns in service requests "
+        "and ranks new requests according to their estimated risk "
+        "of prolonged resolution."
+    )
+
+    explanation(
+        "The intended outcome",
+        "Help supervisors use limited review capacity more intelligently. "
+        "The model supports human decisions; it does not automatically "
+        "route or escalate complaints."
+    )
+
+    section("How does CivicPulse work?")
+
+    steps = st.columns(4)
+
+    step_data = [
+        ("01", "Collect", "Historical 311 service requests"),
+        ("02", "Analyse", "Identify patterns associated with delays"),
+        ("03", "Predict", "Estimate high-delay risk"),
+        ("04", "Prioritise", "Rank requests for human review")
+    ]
+
+    for col, (number, title, description) in zip(steps, step_data):
+        with col:
+            explanation(
+                f"{number} · {title}",
+                description
+            )
+
+    section("What did the project analyse?")
+
+    cohort = pd.DataFrame([
+        ["2023", 771039],
+        ["2024", 823237],
+        ["2025", 898689]
+    ], columns=["Year", "Requests"])
+
+    chart(
+        px.bar(
+            cohort,
+            x="Year",
+            y="Requests",
+            text="Requests",
+            color="Year",
+            color_discrete_sequence=[NAVY, BLUE, TEAL]
+        )
     )
 
     st.caption(
-        "2025 was inspected during development and is not an untouched "
-        "holdout. 2026 H1 is a later out-of-time evaluation covering "
-        "six months."
-    )
-
-
-# ============================================================
-# 7. CLASSIFICATION PERFORMANCE
-# ============================================================
-
-elif page == "Classification":
-
-    page_header(
-        "MODEL EVALUATION",
-        "Classification Performance",
-        "Evaluating how effectively the ensemble identifies "
-        "requests likely to experience high delays."
-    )
-
-    metric_row([
-        ("Selected classifier", "Weighted Ensemble", "Weighted Diverse Ensemble"),
-        ("2025 PR-AUC", "0.526", "Primary ranking metric"),
-        ("2025 ROC-AUC", "0.770", "Ranking separation"),
-        ("2025 Brier score", "0.148", "Lower is better")
-    ])
-
-    section(
-        "Performance across evaluation periods",
-        "Compare model ranking and probability calibration over time."
-    )
-
-    st.plotly_chart(
-        px.line(
-            period,
-            x="Period",
-            y=["PR-AUC", "ROC-AUC"],
-            markers=True,
-            color_discrete_sequence=[TEAL, BLUE]
-        ),
-        use_container_width=True
-    )
-
-    show_table(
-        period,
-        ["High-delay rate", "PR-AUC", "ROC-AUC", "Brier",
-         "ECE", "Weekly top-10% precision",
-         "Weekly top-10% recall", "F1", "Accuracy"]
-    )
-
-    section("Classification at a fixed probability threshold")
-
-    st.write(
-        "The following results use a fixed predicted-probability "
-        "threshold of 0.50 on the 2025 evaluation cohort. "
-        "This is different from selecting a fixed weekly review capacity."
-    )
-
-    metric_row([
-        ("Accuracy", "79.0%", "Overall correct predictions"),
-        ("Balanced accuracy", "60.8%", "Average class recall"),
-        ("Precision", "62.8%", "Correctness of high-delay flags"),
-        ("Recall", "26.4%", "High-delay cases identified"),
-        ("F1-score", "37.2%", "Precision-recall balance")
-    ])
-
-    cm = pd.DataFrame(
-        [[653514, 33166], [155966, 56043]],
-        index=["Actual standard", "Actual high-delay"],
-        columns=["Predicted standard", "Predicted high-delay"]
-    )
-
-    st.markdown("**Confusion matrix · Number of requests**")
-    show_table(cm.reset_index().rename(columns={"index": "Actual class"}))
-
-    st.warning(
-        "At the 0.50 threshold, recall is only 26.4%. "
-        "Approximately 73.6% of actual high-delay cases are missed. "
-        "Accuracy alone is therefore insufficient for judging this model."
-    )
-
-    info_box(
-        "Metric interpretation",
-        "PR-AUC evaluates the ranking of the minority high-delay class. "
-        "ROC-AUC measures ranking separation across thresholds. "
-        "Brier score and ECE evaluate probability calibration; "
-        "lower values indicate better calibration."
-    )
-
-
-# ============================================================
-# 8. REVIEW CAPACITY
-# ============================================================
-
-elif page == "Review Capacity":
-
-    page_header(
-        "OPERATIONAL PRIORITISATION",
-        "Weekly Review Capacity",
-        "How much high-delay risk can supervisors capture "
-        "when only a limited share of requests can be reviewed?"
-    )
-
-    metric_row([
-        ("Primary review capacity", "10%", "Share of weekly requests selected"),
-        ("Precision", "61.5%", "Share of reviewed cases that were high-delay"),
-        ("Recall", "26.1%", "Share of all high-delay cases captured"),
-        ("Lift vs random", "2.61×", "Relative to random selection")
-    ])
-
-    section(
-        "Capacity versus model performance",
-        "Increasing review capacity improves recall but reduces precision."
-    )
-
-    chart = px.line(
-        capacity,
-        x="Weekly review capacity",
-        y=["Precision", "Recall"],
-        markers=True,
-        color_discrete_sequence=[TEAL, GOLD]
-    )
-
-    show_chart(chart)
-
-    show_table(
-        capacity,
-        ["Precision", "Recall", "F1", "Flagged share"]
+        "Total 2023–2025: 2,492,965 records. "
+        "The dataset also contained 20,504 requests still open "
+        "at the time of the project data extract."
     )
 
     st.info(
-        "**At 10% capacity:** 61.5% of selected requests were "
-        "high-delay cases, and 26.1% of all high-delay cases "
-        "were captured."
+        "**The central question:** If supervisors can review only "
+        "a small proportion of incoming complaints, can CivicPulse "
+        "help them identify the cases more likely to experience "
+        "prolonged delays?"
     )
 
-    section("Frozen precision-target thresholds")
+
+# =========================================================
+# PAGE 2: MODEL PERFORMANCE
+# =========================================================
+
+elif selected_page == "Can the Model Identify Delays?":
+
+    header(
+        "02 · MODEL PERFORMANCE",
+        "Can CivicPulse Identify Delayed Complaints?",
+        "The model estimates which service requests are more likely "
+        "to exceed their category-specific historical delay benchmark."
+    )
+
+    metric_cards([
+        ("2025 PR-AUC", "0.526",
+         "Measures ranking quality for high-delay cases"),
+        ("2025 ROC-AUC", "0.770",
+         "Measures separation between the two classes"),
+        ("Precision at 10% capacity", "61.5%",
+         "How many selected cases are high-delay"),
+        ("Recall at 10% capacity", "26.1%",
+         "How many high-delay cases are captured")
+    ])
+
+    section("First, understand precision and recall")
+
+    left, right = st.columns(2)
+
+    with left:
+        explanation(
+            "Precision · Are the selected cases actually delayed?",
+            "Out of 100 complaints selected for review, approximately "
+            "62 are high-delay cases. The remaining cases are selected "
+            "but do not meet the project's high-delay definition."
+        )
+
+    with right:
+        explanation(
+            "Recall · How many delayed cases do we find?",
+            "Out of 100 complaints that eventually become high-delay, "
+            "approximately 26 are identified in the 10% review queue. "
+            "The other 74 are missed."
+        )
+
+    st.warning(
+        "The model does not catch every delayed complaint. "
+        "It is a prioritisation tool, not a guarantee."
+    )
+
+    section(
+        "How does model performance change over time?",
+        "The 2026 H1 cohort is a later out-of-time evaluation."
+    )
+
+    plot = evaluation[[
+        "Period", "PR-AUC", "ROC-AUC"
+    ]].melt(
+        id_vars="Period",
+        var_name="Metric",
+        value_name="Score"
+    )
+
+    chart(
+        px.line(
+            plot,
+            x="Period",
+            y="Score",
+            color="Metric",
+            markers=True,
+            color_discrete_sequence=[TEAL, BLUE]
+        )
+    )
+
+    format_percent_table(
+        evaluation,
+        [
+            "High-delay rate", "PR-AUC", "ROC-AUC",
+            "Brier", "ECE", "Top-10% precision",
+            "Top-10% recall", "F1", "Accuracy"
+        ]
+    )
+
+    explanation(
+        "What should we conclude?",
+        "The 2026 H1 high-delay rate increased to 31.9%. "
+        "PR-AUC increased to 0.586, but ROC-AUC declined to 0.746. "
+        "A higher PR-AUC should not automatically be interpreted "
+        "as overall model improvement because the underlying "
+        "high-delay prevalence also changed."
+    )
+
+    section("Predicting how long a complaint will take")
 
     st.write(
-        "These thresholds were selected using 2024 validation data "
-        "and then applied to 2025."
+        "CivicPulse also estimates resolution duration using "
+        "a regression model."
     )
 
-    show_table(
-        frozen,
-        ["2025 review share", "2025 precision", "2025 recall"]
+    format_percent_table(
+        regression,
+        ["R² (days)", "R² (log days)"]
     )
 
-    st.warning(
-        "The 80% precision target achieved 81.9% precision in 2025, "
-        "but captured only 6.1% of high-delay cases. High precision "
-        "does not necessarily mean broad coverage."
-    )
-
-
-# ============================================================
-# 9. REGRESSION
-# ============================================================
-
-elif page == "Regression":
-
-    page_header(
-        "PREDICTIVE MODELLING",
-        "Resolution Duration Prediction",
-        "Estimating how long a completed municipal service request "
-        "may take to resolve."
-    )
-
-    metric_row([
-        ("Selected regressor", "LightGBM", "L1 loss"),
-        ("2025 MAE", "6.741 days", "Average absolute error"),
-        ("2025 RMSE", "25.014 days", "Penalises large errors more heavily"),
-        ("Interval coverage", "80.2%", "Observed 2025 coverage")
+    metric_cards([
+        ("LightGBM average absolute error", "6.74 days",
+         "2025 evaluation"),
+        ("Baseline average absolute error", "8.12 days",
+         "Median prediction baseline"),
+        ("2026 H1 average error", "6.19 days",
+         "Later evaluation cohort")
     ])
+
+    explanation(
+        "What does 6.74 days mean?",
+        "The model's predicted duration differs from the actual "
+        "resolution duration by an average absolute amount of "
+        "approximately 6.74 days across the evaluated 2025 cases. "
+        "It does not mean every prediction is wrong by exactly "
+        "6.74 days."
+    )
+
+
+# =========================================================
+# PAGE 3: CATEGORY AND BOROUGH INSIGHTS
+# =========================================================
+
+elif selected_page == "Where Are the Problems?":
+
+    header(
+        "03 · SERVICE PATTERNS",
+        "Where Are the Delays and Model Blind Spots?",
+        "The overall citywide result hides important differences "
+        "between complaint types and boroughs."
+    )
 
     section(
-        "Model comparison",
-        "Comparison of the median baseline and the selected LightGBM model."
+        "Which complaint categories can the model identify best?",
+        "Recall tells us what percentage of actual high-delay cases "
+        "the model identifies within each category."
     )
 
-    show_table(regression)
-
-    fig = go.Figure()
-
-    fig.add_trace(go.Bar(
-        name="Median baseline",
-        x=["MAE", "RMSE"],
-        y=[8.115, 27.603],
-        marker_color=BLUE
-    ))
-
-    fig.add_trace(go.Bar(
-        name="LightGBM (L1)",
-        x=["MAE", "RMSE"],
-        y=[6.741, 25.014],
-        marker_color=TEAL
-    ))
-
-    fig.update_layout(
-        barmode="group",
-        yaxis_title="Error in days"
-    )
-
-    show_chart(fig)
-
-    section("Understanding the results")
-
-    metric_row([
-        ("Median absolute error", "0.900 days", "Median absolute prediction error"),
-        ("2025 R² · days", "0.126", "Variance explained on day scale"),
-        ("2025 R² · log days", "0.556", "Variance explained on log scale"),
-        ("2026 H1 MAE", "6.19 days", "Compared with 7.59-day baseline")
-    ])
-
-    info_box(
-        "Prediction interval interpretation",
-        "The estimated 80% prediction interval contained the actual "
-        "closure duration for 80.2% of evaluated 2025 closed complaints. "
-        "This is observed coverage across evaluation cases, not an "
-        "80% guarantee for an individual complaint."
-    )
-
-    st.warning(
-        "Regression uses completed requests. Unresolved requests are "
-        "not represented in the closure-duration evaluation, which "
-        "can create survivorship bias."
-    )
-
-
-# ============================================================
-# 10. CATEGORY ANALYSIS
-# ============================================================
-
-elif page == "Category Analysis":
-
-    page_header(
-        "SEGMENT PERFORMANCE",
-        "Complaint Category Analysis",
-        "Model performance differs across service categories. "
-        "A single citywide ranking policy may not work equally well everywhere."
-    )
-
-    metric_row([
-        ("Categories evaluated", "11", "Selected high-volume categories"),
-        ("Highest recall", "64.9%", "Sewer"),
-        ("Lowest recall", "4.5%", "Water leak"),
-        ("Largest request category", "315,947", "HEAT/HOT WATER")
-    ])
-
-    section(
-        "Recall by complaint category",
-        "Recall indicates the proportion of actual high-delay cases "
-        "identified by the model."
-    )
-
-    sorted_cat = category.sort_values("Recall", ascending=True)
+    cat_sorted = categories.sort_values("Recall")
 
     fig = px.bar(
-        sorted_cat,
+        cat_sorted,
         x="Recall",
-        y="Complaint category",
+        y="Category",
         orientation="h",
-        text=sorted_cat["Recall"].map(lambda x: f"{x:.1%}"),
+        text=cat_sorted["Recall"].map(lambda x: f"{x:.1%}"),
         color="Recall",
-        color_continuous_scale=["#D9E9EF", TEAL]
+        color_continuous_scale=["#DCE9F1", TEAL]
     )
 
     fig.update_layout(
@@ -842,442 +656,343 @@ elif page == "Category Analysis":
         coloraxis_showscale=False
     )
 
-    show_chart(fig, height=520)
+    chart(fig, 520)
 
-    section("Detailed category performance")
+    st.info(
+        "**Important finding:** Recall ranges from 64.9% for sewer "
+        "complaints to just 4.5% for water-leak complaints. "
+        "A single model does not perform equally well across all "
+        "service categories."
+    )
 
-    show_table(
-        category,
+    section("Category performance details")
+
+    format_percent_table(
+        categories,
         ["PR-AUC", "Precision", "Recall"]
     )
 
-    st.warning(
-        "Recall ranges from 64.9% for sewer complaints to 4.5% "
-        "for water-leak complaints. Category-level misses should "
-        "be investigated before adopting a single citywide allocation rule."
-    )
-
-
-# ============================================================
-# 11. BOROUGH ANALYSIS
-# ============================================================
-
-elif page == "Borough Analysis":
-
-    page_header(
-        "GEOGRAPHICAL ANALYSIS",
-        "Borough-Level Performance",
-        "Examining how high-delay prevalence, model flags and "
-        "recall differ across NYC boroughs."
-    )
-
-    metric_row([
-        ("Boroughs analysed", "5", "NYC boroughs"),
-        ("Highest recall", "34.9%", "Staten Island"),
-        ("Lowest recall", "22.7%", "Bronx"),
-        ("Highest high-delay rate", "26.6%", "Queens")
-    ])
-
     section(
-        "High-delay rate versus model flag rate",
-        "These metrics describe different quantities: observed "
-        "high-delay prevalence and the share of requests flagged."
+        "Do all boroughs experience the same high-delay prevalence?",
+        "High-delay rate measures the share of requests that meet "
+        "the project's delay definition."
     )
 
     fig = px.bar(
-        borough,
+        boroughs,
         x="Borough",
-        y=["High-delay rate", "Flag rate"],
-        barmode="group",
-        color_discrete_sequence=[NAVY, TEAL]
+        y="High-delay rate",
+        text=boroughs["High-delay rate"].map(
+            lambda x: f"{x:.1%}"
+        ),
+        color="High-delay rate",
+        color_continuous_scale=["#DCE9F1", TEAL]
     )
 
-    fig.update_layout(yaxis_tickformat=".0%")
-    show_chart(fig)
-
-    section("Borough performance table")
-
-    show_table(
-        borough,
-        ["High-delay rate", "Flag rate", "Precision", "Recall"]
+    fig.update_layout(
+        yaxis_tickformat=".0%",
+        coloraxis_showscale=False
     )
 
-    section("Equal borough flag-rate alternative")
+    chart(fig)
 
-    st.write(
-        "An alternative allocation policy applies equal borough "
-        "flag rates rather than allowing different rates by borough."
+    section("Borough-level results")
+
+    format_percent_table(
+        boroughs,
+        [
+            "High-delay rate", "Flag rate",
+            "Precision", "Recall"
+        ]
     )
 
-    comparison = pd.DataFrame([
-        ["Bronx", .227, .252],
-        ["Brooklyn", .239, .272],
-        ["Manhattan", .241, .215],
-        ["Queens", .330, .264],
-        ["Staten Island", .349, .297]
-    ], columns=[
-        "Borough", "Standard queue recall", "Equal-rate recall"
-    ])
-
-    show_table(
-        comparison,
-        ["Standard queue recall", "Equal-rate recall"]
-    )
-
-    st.info(
-        "Under equal borough flag rates, citywide high-delay cases "
-        "captured fell from 55,285 to 53,692, a 2.9% decrease. "
-        "Equal review access and maximising total cases detected "
-        "are different policy objectives."
+    explanation(
+        "What should a supervisor learn?",
+        "Queens and Manhattan have the highest observed high-delay "
+        "rates in this evaluation. However, model recall is different "
+        "across boroughs. These differences justify monitoring "
+        "performance by location rather than relying only on a "
+        "citywide average."
     )
 
     st.caption(
-        "These comparisons do not establish discrimination or "
-        "unequal service quality."
+        "These results do not establish discrimination or unequal "
+        "municipal service quality."
     )
 
 
-# ============================================================
-# 12. OPERATIONAL SIMULATION
-# ============================================================
+# =========================================================
+# PAGE 4: OPERATIONAL DECISIONS
+# =========================================================
 
-elif page == "Operational Simulation":
+elif selected_page == "What Should Supervisors Do?":
 
-    page_header(
-        "DECISION SUPPORT",
-        "Operational Policy Simulation",
-        "Comparing alternative review policies under a simulated "
-        "10% review capacity using pooled 2025 cases."
+    header(
+        "04 · MANAGERIAL DECISIONS",
+        "Turning Predictions into Operational Priorities",
+        "Supervisors have limited capacity. The important decision "
+        "is how to allocate that capacity."
+    )
+
+    section("What happens when review capacity changes?")
+
+    st.write(
+        "The model ranks requests from highest to lowest predicted "
+        "risk. Supervisors review only the top-ranked proportion."
+    )
+
+    capacity_choice = st.select_slider(
+        "Select the share of complaints supervisors can review",
+        options=["5%", "10%", "15%", "20%", "30%", "40%", "53%"],
+        value="10%"
+    )
+
+    selected = capacity[
+        capacity["Review capacity"] == capacity_choice
+    ].iloc[0]
+
+    metric_cards([
+        ("Review capacity", capacity_choice,
+         "Share of requests selected"),
+        ("Precision", f"{selected['Precision']:.1%}",
+         "Share of selected requests that are high-delay"),
+        ("Recall", f"{selected['Recall']:.1%}",
+         "Share of all high-delay requests captured"),
+        ("Lift vs random", f"{selected['Lift vs random']:.2f}×",
+         "Compared with random selection")
+    ])
+
+    st.markdown(
+        f"""
+        <div class="explain">
+            <h4>What does this mean?</h4>
+            <p>
+            With a review capacity of <b>{capacity_choice}</b>,
+            the model identifies approximately
+            <b>{selected['Precision']:.0%}</b> high-delay cases
+            among the selected complaints and captures
+            <b>{selected['Recall']:.0%}</b> of all high-delay cases.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     section(
-        "Policy comparison",
-        "The simulation compares the number of high-delay cases caught "
-        "and the hypothetical excess-delay reduction."
+        "The trade-off",
+        "Higher review capacity generally captures more delayed cases, "
+        "but selected cases become less concentrated with high-delay risk."
     )
 
-    show_table(simulation)
+    tradeoff = capacity.melt(
+        id_vars="Review capacity",
+        value_vars=["Precision", "Recall"],
+        var_name="Measure",
+        value_name="Value"
+    )
+
+    chart(
+        px.line(
+            tradeoff,
+            x="Review capacity",
+            y="Value",
+            color="Measure",
+            markers=True,
+            color_discrete_sequence=[TEAL, GOLD]
+        )
+    )
+
+    section("Comparing alternative operational policies")
+
+    st.write(
+        "The project also simulated different ways of selecting "
+        "requests for review, assuming the same 10% review capacity."
+    )
 
     practical = simulation[
-        simulation["Policy"] != "Oracle (upper bound)"
+        simulation["Policy"] != "Oracle upper bound"
     ]
 
     fig = px.bar(
-        practical.sort_values(
-            "Simulated excess-days removed",
-            ascending=True
-        ),
-        x="Simulated excess-days removed",
+        practical.sort_values("High-delay cases caught"),
+        x="High-delay cases caught",
         y="Policy",
         orientation="h",
-        text="Simulated excess-days removed",
+        text="High-delay cases caught",
         color="Policy",
-        color_discrete_sequence=CHART_COLORS
+        color_discrete_sequence=[
+            BLUE, GOLD, TEAL, GREEN, RED
+        ]
     )
 
     fig.update_layout(showlegend=False)
+    chart(fig, 420)
 
-    show_chart(fig, height=440)
-
-    section("What does each policy optimise?")
-
-    policy_cols = st.columns(3)
-
-    with policy_cols[0]:
-        with st.container(border=True):
-            st.markdown("### ML risk ranking")
-            st.write(
-                "Catches the most high-delay cases among the practical "
-                "policies in this simulation."
-            )
-
-    with policy_cols[1]:
-        with st.container(border=True):
-            st.markdown("### Hybrid policy")
-            st.write(
-                "Combines risk and excess-delay estimates to prioritise "
-                "potentially larger delay reductions."
-            )
-
-    with policy_cols[2]:
-        with st.container(border=True):
-            st.markdown("### Category floor")
-            st.write(
-                "Adds a minimum category coverage constraint so "
-                "all categories receive review allocation."
-            )
-
-    st.warning(
-        "The simulation assumes that reviewing a selected case removes "
-        "30% of its excess delay. These are hypothetical modelled outcomes, "
-        "not observed days saved. A prospective controlled pilot is "
-        "required to measure actual impact."
+    st.dataframe(
+        simulation,
+        use_container_width=True,
+        hide_index=True
     )
 
-    st.caption(
-        "The oracle is an upper-bound benchmark, not a deployable policy."
+    explanation(
+        "The ML risk-ranking policy",
+        "Caught 56,362 high-delay cases in the simulation, more than "
+        "the other practical policies shown."
     )
 
-
-# ============================================================
-# 13. DATA DRIFT AND MONITORING
-# ============================================================
-
-elif page == "Data Drift & Monitoring":
-
-    page_header(
-        "MODEL GOVERNANCE",
-        "Data Drift & Monitoring",
-        "Monitoring changes in the input distributions and "
-        "identifying features that may require investigation."
+    explanation(
+        "The hybrid policy",
+        "Produced the highest simulated excess-delay reduction "
+        "among the practical policies, at 880,305 days."
     )
 
-    metric_row([
-        ("Features with PSI > 0.25", "2", "Investigation trigger"),
-        ("Risk-score PSI", "0.007", "Overall score distribution"),
-        ("Largest PSI", "0.472", "Borough open backlog"),
-        ("Second-largest PSI", "0.396", "Recent descriptor delay rate")
-    ])
-
-    section(
-        "Features with the highest population stability index",
-        "PSI measures distributional differences between two periods."
+    explanation(
+        "The hybrid policy with a category floor",
+        "Ensured that all categories received some review coverage, "
+        "although its simulated excess-delay reduction was lower."
     )
 
-    fig = px.bar(
-        psi.sort_values("PSI"),
-        x="PSI",
-        y="Feature",
-        orientation="h",
-        text="PSI",
-        color="PSI",
-        color_continuous_scale=["#D9E9EF", TEAL]
-    )
-
-    fig.add_vline(
-        x=.25,
-        line_dash="dash",
-        line_color=RED,
-        annotation_text="0.25 investigation threshold"
-    )
-
-    fig.update_layout(coloraxis_showscale=False)
-
-    show_chart(fig, height=430)
-
-    show_table(psi)
-
-    st.warning(
-        "PSI above 0.25 is an investigation trigger, not an automatic "
-        "instruction to retrain the model. A stable risk-score PSI "
-        "does not imply that every input feature remained stable."
-    )
-
-    section("Recommended monitoring workflow")
-
-    monitoring = [
-        ("01", "Input quality", "Check missingness, availability and data consistency."),
-        ("02", "Queue behaviour", "Monitor incoming volumes and backlog sizes."),
-        ("03", "Model performance", "Compare precision and recall as labels become available."),
-        ("04", "Distribution drift", "Investigate PSI above 0.25 and base-rate changes."),
-        ("05", "Segment performance", "Review missed cases by category and borough."),
-        ("06", "Model governance", "Revalidate before approving model updates.")
-    ]
-
-    for number, heading, description in monitoring:
-        with st.container(border=True):
-            c1, c2 = st.columns([1, 9])
-            c1.markdown(f"### {number}")
-            c2.markdown(f"**{heading}**")
-            c2.write(description)
-
-
-# ============================================================
-# 14. EXPLORE DATA
-# ============================================================
-
-elif page == "Explore Data":
-
-    page_header(
-        "DATA EXPLORATION",
-        "Explore an Uploaded Dataset",
-        "Upload a smaller CSV extract to inspect records, "
-        "columns and basic data quality."
+    st.error(
+        "Critical limitation: The simulation assumes that reviewing "
+        "a selected case removes 30% of its excess delay. These are "
+        "hypothetical results, not actual days saved. A real pilot "
+        "is required to establish operational impact."
     )
 
     st.info(
-        "The original NYC 311 dataset is approximately 11.8 GB. "
-        "Do not upload the full dataset through Streamlit Community Cloud. "
-        "Use a smaller extract or sample instead."
+        "**Managerial recommendation:** Start with a supervised pilot. "
+        "Test the 10% risk-ranking queue, monitor missed cases across "
+        "categories and boroughs, and compare outcomes against "
+        "existing review practices before expanding."
     )
 
-    uploaded_file = st.file_uploader(
-        "Upload a CSV extract",
-        type=["csv"],
-        help="Recommended upload size: below 200 MB."
+
+# =========================================================
+# PAGE 5: TECHNICAL DETAILS
+# =========================================================
+
+elif selected_page == "Technical Details":
+
+    header(
+        "05 · TECHNICAL APPENDIX",
+        "How Was CivicPulse Built and Evaluated?",
+        "Technical methodology, model choices, monitoring and "
+        "limitations for readers who want to examine the underlying analysis."
     )
 
-    if uploaded_file:
+    section("Dataset and evaluation periods")
 
-        try:
-            df = pd.read_csv(
-                uploaded_file,
-                low_memory=False
-            )
+    cohorts = pd.DataFrame([
+        ["2023", 771039, "Model training"],
+        ["2024", 823237, "Validation and model selection"],
+        ["2025", 898689, "Chronological evaluation; inspected during development"],
+        ["2026 H1", 568601, "Later out-of-time evaluation"]
+    ], columns=["Period", "Requests", "Purpose"])
 
-            st.success(
-                f"Successfully loaded {len(df):,} rows "
-                f"and {len(df.columns):,} columns."
-            )
-
-            metric_row([
-                ("Rows", f"{len(df):,}", "Number of records"),
-                ("Columns", f"{len(df.columns):,}", "Number of variables"),
-                ("Missing values", f"{df.isna().sum().sum():,}", "Total missing cells"),
-                ("Duplicate rows", f"{df.duplicated().sum():,}", "Exact duplicate records")
-            ])
-
-            section("Dataset preview")
-
-            st.dataframe(
-                df.head(1000),
-                use_container_width=True,
-                hide_index=True
-            )
-
-            section("Column information")
-
-            profile = pd.DataFrame({
-                "Column": df.columns,
-                "Data type": df.dtypes.astype(str).values,
-                "Missing values": df.isna().sum().values,
-                "Missing (%)": (
-                    df.isna().mean().values * 100
-                ).round(2)
-            })
-
-            st.dataframe(
-                profile,
-                use_container_width=True,
-                hide_index=True
-            )
-
-            st.download_button(
-                "Download preview as CSV",
-                data=df.head(1000).to_csv(index=False).encode("utf-8"),
-                file_name="civicpulse_preview.csv",
-                mime="text/csv"
-            )
-
-        except Exception as error:
-            st.error(f"Unable to read this CSV: {error}")
-
-
-# ============================================================
-# 15. METHODOLOGY AND LIMITATIONS
-# ============================================================
-
-elif page == "Methodology & Limitations":
-
-    page_header(
-        "PROJECT DOCUMENTATION",
-        "Methodology & Limitations",
-        "Definitions, evaluation design, data sources and "
-        "responsible-use considerations."
-    )
-
-    section("How is high delay defined?")
-
-    info_box(
-        "Project target definition",
-        "A request is labelled high delay when its observed resolution "
-        "duration exceeds the greater of one day and the 75th percentile "
-        "of resolved 2023 durations for its complaint category. "
-        "This is an analytical benchmark created for this project, "
-        "not an official NYC service-level agreement."
-    )
-
-    section("Chronological evaluation design")
-
-    show_table(
+    st.dataframe(
         cohorts,
-        ["High-delay rate"]
+        use_container_width=True,
+        hide_index=True
     )
 
-    section("Data source")
+    section("Target definition")
 
-    st.markdown("""
-    **Source:** NYC Open Data — 311 Service Requests from 2020 to Present.
-
-    **Dataset ID:** `erm2-nwe9`
-
-    **Unit of analysis:** One municipal service request.
-
-    **Modelling tasks:**
-    - Classification: predict whether a request will exceed its category-specific delay benchmark.
-    - Regression: estimate resolution duration in days.
-    """)
-
-    section("Key modelling choices")
-
-    choices = [
-        ("Classification", "Weighted Diverse Ensemble"),
-        ("Regression", "LightGBM using L1 loss"),
-        ("Feature engineering", "67 retained intake features"),
-        ("Categorical encoding", "One-hot encoding with minimum frequency of 50"),
-        ("Evaluation design", "Chronological cohorts"),
-        ("Primary operational evaluation", "Weekly top-10% review capacity")
-    ]
-
-    show_table(
-        pd.DataFrame(choices, columns=["Component", "Approach"])
+    explanation(
+        "High-delay classification",
+        "A request is labelled high-delay when its resolution duration "
+        "exceeds the greater of one day and the 75th percentile of "
+        "resolved 2023 durations for its complaint category. "
+        "This is a project-created analytical benchmark, not an "
+        "official NYC service-level agreement."
     )
 
-    section("Limitations and responsible use")
+    section("Model architecture and feature engineering")
+
+    technical = pd.DataFrame([
+        ["Classification", "Ensemble (Weighted Diverse)"],
+        ["Regression", "LightGBM using L1 loss"],
+        ["Retained features", "67"],
+        ["Categorical encoding", "One-hot encoding, minimum frequency 50"],
+        ["Building-history ablation", "+0.0144 PR-AUC"],
+        ["Regression interval coverage", "80.2% observed coverage in 2025"]
+    ], columns=["Component", "Final approach"])
+
+    st.dataframe(
+        technical,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    section("Data drift monitoring")
+
+    metric_cards([
+        ("Features with PSI above 0.25", "2",
+         "Requires investigation"),
+        ("Risk-score PSI", "0.007",
+         "Overall risk-score distribution"),
+        ("Highest feature PSI", "0.472",
+         "Borough open backlog")
+    ])
+
+    chart(
+        px.bar(
+            drift.sort_values("PSI"),
+            x="PSI",
+            y="Feature",
+            orientation="h",
+            text="PSI",
+            color="PSI",
+            color_continuous_scale=["#DCE9F1", TEAL]
+        )
+    )
+
+    st.caption(
+        "A PSI above 0.25 is an investigation trigger, not an "
+        "automatic instruction to retrain the model."
+    )
+
+    section("Important limitations")
 
     limitations = [
-        "The 2025 evaluation period was inspected during development and is not an untouched holdout.",
-        "The 2026 H1 evaluation covers only six months and should not be treated as proof of permanent generalisation.",
-        "Regression is evaluated on completed cases. Unresolved requests can be underrepresented, creating survivorship bias.",
-        "Historical snapshots may contain information that was not available at the original prediction time.",
-        "The operational simulation assumes a 30% reduction in excess delay for reviewed cases. This has not been established in real operations.",
-        "The model is decision support, not an autonomous routing or escalation system.",
-        "A prospective controlled pilot is needed to establish whether model-guided review actually reduces resolution delays."
+        "The 2025 evaluation cohort was inspected during development and is not an untouched holdout.",
+        "The 2026 H1 cohort covers six months and does not prove permanent generalisation.",
+        "Regression is evaluated on completed requests. Unresolved requests can create survivorship bias.",
+        "The model predicts risk; it does not prove that intervention will reduce resolution time.",
+        "The operational simulation assumes a hypothetical 30% reduction in excess delay for reviewed cases.",
+        "The application is a research dashboard, not a deployed live NYC 311 prediction service."
     ]
 
-    for i, item in enumerate(limitations, start=1):
-        with st.container(border=True):
-            st.markdown(f"**{i:02d}.** {item}")
+    for i, item in enumerate(limitations, 1):
+        explanation(f"Limitation {i}", item)
 
-    section("Recommended future work")
+    section("Future scope")
 
     st.markdown("""
-    - Evaluate the model on a genuinely untouched future cohort.
-    - Investigate survival analysis to account for unresolved requests.
-    - Validate the model using prospective operational data.
-    - Study category-specific and borough-specific error patterns.
-    - Test the impact of alternative review allocation policies.
-    - Establish monitoring and model revalidation procedures.
+    - Evaluate on a genuinely untouched future cohort.
+    - Investigate survival analysis for unresolved requests.
+    - Conduct a controlled operational pilot.
+    - Improve performance in weaker complaint categories.
+    - Monitor category and borough-level errors.
+    - Establish model revalidation and governance procedures.
     """)
 
-    st.success(
-        "CivicPulse should be used as a human-supervised prioritisation "
-        "tool. It should not replace emergency escalation, existing "
-        "service procedures or human judgement."
+    st.info(
+        "The model should remain a human-supervised decision-support "
+        "tool. It should not replace emergency escalation or existing "
+        "municipal procedures."
     )
 
 
-# ============================================================
-# 16. FOOTER
-# ============================================================
+# =========================================================
+# 7. FOOTER
+# =========================================================
 
 st.markdown("""
 <div class="footer">
-    <b>CivicPulse</b> · Group 10 · MBA (Business Analytics) · NMIMS Mumbai
+    <b>CivicPulse</b> · Group 10 · NMIMS Mumbai
     <br>
-    Machine Learning Algorithm-I · Academic Year 2026–27
+    MBA Business Analytics · Machine Learning Algorithm-I
     <br>
-    All displayed metrics are based on the executed project notebook.
-    This dashboard is a research prototype, not a live municipal system.
+    Historical NYC 311 analysis · Research prototype · 2026–27
 </div>
 """, unsafe_allow_html=True)
